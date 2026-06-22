@@ -36,7 +36,7 @@ describe('normalizeTaskInput', () => {
 
 describe('compareTasksForList', () => {
   it('sorts by status, then due date, then newest createdAt first', () => {
-    const tasks = [
+    const tasks = ([
       {
         id: 'done',
         status: 'done',
@@ -73,7 +73,7 @@ describe('compareTasksForList', () => {
         dueDate: null,
         createdAt: new Date('2026-06-01T00:00:00Z'),
       },
-    ]
+    ] as const)
 
     const sorted = [...tasks].sort(compareTasksForList)
 
